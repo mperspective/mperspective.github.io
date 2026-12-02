@@ -188,3 +188,16 @@ document.addEventListener("touchend", e => { if (sx === null) return; const dx =
 
 render();
 watch(document);
+
+/* packages overlay */
+(function(){
+  const pk=document.getElementById('packages'); if(!pk) return;
+  const open=()=>{pk.hidden=false;document.body.classList.add('pk-open');pk.querySelector('.pk-close').focus();};
+  const close=()=>{pk.hidden=true;document.body.classList.remove('pk-open');if(location.hash==='#packages')history.replaceState(null,'',location.pathname+location.search);};
+  document.querySelectorAll('[data-open="packages"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#packages');open();}));
+  pk.querySelector('.pk-close').addEventListener('click',close);
+  pk.addEventListener('click',e=>{if(e.target===pk)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pk.hidden)close();});
+  if(location.hash==='#packages') open();
+  window.addEventListener('hashchange',()=>{if(location.hash==='#packages')open();});
+})();
